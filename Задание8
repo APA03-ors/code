@@ -1,0 +1,22 @@
+A = [90, 75, 60, 45, 30, 15]
+B = [10, 50, 80, 35, 70]
+
+def find_closest(A, B):
+    for b in B:
+        left, right = 0, len(A) - 1
+        while right - left > 1:
+            mid = (left + right) // 2
+            if A[mid] > b:
+                left = mid
+            else:
+                right = mid
+        if abs(A[left] - b) == abs(A[right] - b):
+            print(f"{b} - {A[left]} {A[right]}")
+        elif abs(A[left] - b) < abs(A[right] - b):
+            print(f"{b} - {A[left]}")
+        else:
+            print(f"{b} - {A[right]}")
+
+A = [90, 75, 60, 45, 30, 15]
+B = [10, 50, 80, 35, 70]
+find_closest(A, B)
