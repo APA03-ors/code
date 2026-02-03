@@ -1,0 +1,19 @@
+def first_occurrence(arr, x):
+    left, right = -1, len(arr)
+    while right - left > 1:
+        mid = (left + right) // 2
+        if arr[mid] < x:
+            left = mid
+        else:
+            right = mid
+    return right if right < len(arr) and arr[right] == x else -1
+
+def find_even_start(arr):
+    left, right = -1, len(arr)
+    while right - left > 1:
+        mid = (left + right) // 2
+        if arr[mid] % 2 == 1:
+            left = mid
+        else:
+            right = mid
+    return right.
